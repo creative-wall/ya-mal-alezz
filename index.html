@@ -895,8 +895,15 @@
         import { getFirestore, collection, addDoc, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // تهيئة إعدادات البيئة السحابية (ضعي إعدادات Firebase الخاصة بكِ مكان null عند النشر الخارجي)
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'ya-mal-alezz-campaign';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+                const appId = 'ya-mal-alezz-campaign';
+        const firebaseConfig = {
+            apiKey: "AIzaSyDoslRE7UMprupqMkRAEfNot3lHupftFfs",
+            authDomain: "arabic-language-day.firebaseapp.com",
+            projectId: "arabic-language-day",
+            storageBucket: "arabic-language-day.firebasestorage.app",
+            messagingSenderId: "270591857441",
+            appId: "1:270591857441:web:b6f0e2ec256ae37cd3e460"
+        };
 
         // استخراج معرف الموقع المستقل للمعلمة من الرابط (?site=...)
         const urlParams = new URLSearchParams(window.location.search);
