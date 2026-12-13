@@ -112,7 +112,7 @@
                 </button>
                 <button onclick="openSuperAdminModal()" id="super-admin-trigger" class="bg-gold hover:bg-gold-dark text-saudi-dark px-3 py-1 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 shadow cursor-pointer">
                     <i class="fa-solid fa-crown"></i>
-                    <span>إدارة المنصة (المشرفة)</span>
+                    <span id="super-admin-btn-text">إدارة المنصة (المشرفة)</span>
                 </button>
                 <button onclick="shareCurrentSiteLink()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 shadow cursor-pointer">
                     <i class="fa-solid fa-share-nodes"></i>
@@ -144,7 +144,7 @@
                     </div>
                     <div>
                         <h3 class="text-base sm:text-lg font-black">لوحة الإدارة العامة للمنصة</h3>
-                        <p class="text-[11px] text-gold-light">إنشاء وإدارة الروابط المستقلة، تعديل المسميات والشعارات، والتحكم الشامل</p>
+                        <p class="text-[11px] text-gold-light">إنشاء وإدارة الروابط المستقلة، تعديل المسميات والشعارات، وإدارة المشاركات</p>
                     </div>
                 </div>
                 <button onclick="closeSuperAdminModal()" class="text-white/70 hover:text-white text-xl p-1 cursor-pointer">
@@ -159,7 +159,7 @@
                 </div>
                 <div>
                     <h4 class="text-xl font-black text-saudi-dark">تسجيل دخول مديرة المنصة</h4>
-                    <p class="text-xs text-slate-500 mt-1">أدخلي كلمة المرور الإدارية للوصول إلى لوحة إدارة المواقع والروابط.</p>
+                    <p class="text-xs text-slate-500 mt-1">أدخلي كلمة المرور الإدارية للوصول إلى لوحة إدارة المواقع والمشاركات.</p>
                 </div>
                 <form id="super-admin-auth-form" class="space-y-4 text-right">
                     <div>
@@ -176,7 +176,7 @@
             <div id="super-admin-dashboard-view" class="hidden p-5 sm:p-6 overflow-y-auto space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-saudi-accent/60 p-4 rounded-2xl border border-saudi-primary/20">
                     <div>
-                        <span class="text-xs font-bold text-saudi-primary">مرحباً بكِ يا مديرة المنصة</span>
+                        <span class="text-xs font-bold text-saudi-primary">مرحباً بكِ يا مديرة المنصة (صلاحية الحذف والإدارة مفعّلة على جميع المشاركات)</span>
                         <h4 class="font-black text-saudi-dark text-sm sm:text-base">إجمالي المواقع المستقلة: <span id="total-sites-count" class="text-gold-dark">0</span> موقع</h4>
                     </div>
                     <div class="flex items-center gap-2">
@@ -269,7 +269,7 @@
                 <div>
                     <h5 class="font-extrabold text-saudi-dark text-sm mb-3 flex items-center gap-2">
                         <i class="fa-solid fa-sitemap text-saudi-primary"></i>
-                        <span>قائمة مواقع المعلمات والروابط المستقلة (اضغطي تعديل لتغيير المسمى أو الشعار في أي وقت)</span>
+                        <span>قائمة مواقع المعلمات والروابط المستقلة</span>
                     </h5>
                     <div id="sites-list-container" class="space-y-3">
                         <p class="text-xs text-slate-400 text-center py-6">جاري تحميل المواقع...</p>
@@ -290,7 +290,7 @@
                     </div>
                     <div>
                         <h3 class="text-base sm:text-lg font-black">لوحة إدارة المشاركات الخاصة برابطكِ</h3>
-                        <p id="teacher-modal-subtitle" class="text-[11px] text-emerald-100">التحكم بالمشاركات، التحميل، وإيقاف أو فتح الاستقبال</p>
+                        <p id="teacher-modal-subtitle" class="text-[11px] text-emerald-100">التحكم بالمشاركات، الحذف، التحميل، وإيقاف أو فتح الاستقبال</p>
                     </div>
                 </div>
                 <button onclick="closeTeacherModal()" class="text-white/80 hover:text-white text-xl p-1 cursor-pointer">
@@ -769,6 +769,17 @@
             </form>
         </div>
 
+        <!-- شريط تنبيه تفعيل وضع الحذف والإدارة عند دخول مديرة المنصة أو المعلمة -->
+        <div id="moderator-active-bar" class="hidden bg-saudi-dark text-white px-5 py-3.5 rounded-2xl mb-6 flex flex-wrap items-center justify-between gap-3 border border-gold shadow-md">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+                <i class="fa-solid fa-shield-halved text-gold text-lg"></i>
+                <span id="moderator-bar-message">وضع الإشراف مفعّل: يمكنكِ الآن حذف أي مشاركة أو حفظها مباشرة من البطاقات بالأسفل.</span>
+            </div>
+            <button onclick="openTeacherLoginModal()" id="moderator-manage-btn" class="bg-gold hover:bg-gold-dark text-saudi-dark text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition cursor-pointer">
+                لوحة التحكم والتحديد المتعدد
+            </button>
+        </div>
+
         <!-- شبكة عرض المشاركات الخاصة بهذا الرابط فقط -->
         <div id="posts-loading" class="text-center py-10 text-slate-500 text-sm">
             <i class="fa-solid fa-spinner fa-spin text-saudi-primary text-xl mb-2 block"></i>
@@ -865,7 +876,12 @@
             );
         }
 
-        // تحديث واجهة رأس الموقع والشعار الاختياري
+        // التحقق المشترك: هل المستخدم الحالي هو مديرة المنصة أو المعلمة صاحبة الرابط؟
+        function canManageCurrentSitePosts() {
+            return isSuperAdmin || isTeacherAuthorizedForCurrentSite();
+        }
+
+        // تحديث واجهة رأس الموقع والشعار الاختياري وأزرار الإشراف
         function applySiteConfigToUI() {
             const cleanRoleLabel = (currentSiteConfig.roleLabel || 'المعلمة').replace(/:+$/, '').trim();
             document.getElementById('display-school-name').textContent = currentSiteConfig.schoolName || 'مدرسة المبادرة';
@@ -904,13 +920,35 @@
                 toggleBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow cursor-pointer';
                 toggleIcon.className = 'fa-solid fa-lock-open';
                 toggleText.textContent = 'إعادة فتح استقبال المشاركات';
-                if (!isTeacherAuthorizedForCurrentSite() && !isSuperAdmin) {
+                if (!canManageCurrentSitePosts()) {
                     formWrap.classList.add('hidden');
                     closedBanner.classList.remove('hidden');
                 } else {
                     formWrap.classList.remove('hidden');
                     closedBanner.classList.add('hidden');
                 }
+            }
+
+            // تحديث أزرار الشريط العلوي وشريط الإشراف
+            document.getElementById('super-admin-btn-text').textContent = isSuperAdmin ? 'لوحة المشرفة (مفعّلة)' : 'إدارة المنصة (المشرفة)';
+
+            const modBar = document.getElementById('moderator-active-bar');
+            const modMsg = document.getElementById('moderator-bar-message');
+            const modBtn = document.getElementById('moderator-manage-btn');
+
+            if (canManageCurrentSitePosts()) {
+                modBar.classList.remove('hidden');
+                if (isSuperAdmin) {
+                    modMsg.textContent = 'وضع مديرة المنصة مفعّل: يمكنكِ حذف أي مشاركة أو حفظها مباشرة من البطاقات بالأسفل.';
+                    modBtn.textContent = 'فتح لوحة الإدارة العامة';
+                    modBtn.onclick = () => openSuperAdminModal();
+                } else {
+                    modMsg.textContent = `وضع ${cleanRoleLabel} مفعّل: يمكنكِ حذف أي مشاركة أو حفظها مباشرة من البطاقات بالأسفل.`;
+                    modBtn.textContent = 'لوحة التحكم والتحديد المتعدد';
+                    modBtn.onclick = () => openTeacherLoginModal();
+                }
+            } else {
+                modBar.classList.add('hidden');
             }
 
             // مزامنة بيانات لوحة تحكم المعلمة إذا كانت مسجلة دخول على هذا الرابط
@@ -925,6 +963,8 @@
             } else {
                 document.getElementById('teacher-btn-text').textContent = `دخول ${cleanRoleLabel}`;
             }
+
+            renderPublicPosts();
         }
 
         // الاتصال بقاعدة البيانات
@@ -973,7 +1013,6 @@
             onSnapshot(siteRef, (snap) => {
                 if (snap.exists()) {
                     currentSiteConfig = snap.data();
-                    // إذا تغيرت بيانات الدخول أو لم تعد تخص هذا الرابط، يتم إخراج المعلمة تلقائياً
                     if (authenticatedTeacherSiteId && !isTeacherAuthorizedForCurrentSite()) {
                         authenticatedTeacherSiteId = null;
                         authenticatedTeacherUsername = null;
@@ -995,7 +1034,6 @@
                 const list = [];
                 snap.forEach(d => {
                     const data = d.data();
-                    // تحقق إضافي لضمان عدم تسرب أي مشاركة لا تنتمي لهذا الرابط
                     if (data.siteId && data.siteId !== currentSiteId) return;
                     list.push({ id: d.id, ...data });
                 });
@@ -1029,6 +1067,8 @@
             }
             emptyBox.classList.add('hidden');
 
+            const showModeratorButtons = canManageCurrentSitePosts();
+
             sitePosts.forEach(post => {
                 const card = document.createElement('div');
                 card.className = 'bg-white rounded-3xl p-6 shadow-md border border-slate-100 hover:border-gold/50 transition flex flex-col justify-between';
@@ -1039,6 +1079,20 @@
                 } else if (post.type === 'audio' && post.mediaUrl) {
                     mediaHtml = `<div class="my-3 p-2.5 rounded-2xl bg-saudi-accent/60 border border-saudi-primary/20"><audio src="${post.mediaUrl}" controls class="w-full h-9"></audio></div>`;
                 }
+
+                // أزرار الحذف والحفظ المباشرة على البطاقة عند دخول مديرة المنصة أو المعلمة صاحبة الرابط
+                const moderatorFooterHtml = showModeratorButtons
+                    ? `<div class="flex items-center gap-2">
+                        <button type="button" onclick="downloadSinglePost('${post.id}')" class="px-2.5 py-1 rounded-lg bg-saudi-accent hover:bg-emerald-100 text-saudi-primary text-[11px] font-bold transition cursor-pointer flex items-center gap-1">
+                            <i class="fa-solid fa-download"></i>
+                            <span>حفظ</span>
+                        </button>
+                        <button type="button" onclick="confirmSingleDelete('${post.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold transition cursor-pointer flex items-center gap-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>حذف</span>
+                        </button>
+                       </div>`
+                    : `<span>مبادرة يا مال العز</span>`;
 
                 card.innerHTML = `
                     <div>
@@ -1058,7 +1112,7 @@
                         ${post.content ? `<p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHTML(post.content)}</p>` : ''}
                     </div>
                     <div class="pt-3 mt-3 border-t border-slate-50 flex justify-between items-center text-[11px] text-slate-400">
-                        <span>مبادرة يا مال العز</span>
+                        ${moderatorFooterHtml}
                         <i class="fa-solid fa-heart text-saudi-primary"></i>
                     </div>
                 `;
@@ -1099,7 +1153,7 @@
                 document.getElementById('super-admin-dashboard-view').classList.remove('hidden');
                 applySiteConfigToUI();
                 loadAllSitesForSuperAdmin();
-                showToast('مرحباً بكِ في لوحة الإدارة العامة للمنصة.');
+                showToast('مرحباً بكِ في لوحة الإدارة العامة للمنصة! أزرار الحذف مفعّلة لكِ الآن.');
             } else {
                 showToast('كلمة المرور الإدارية غير صحيحة!', true);
             }
@@ -1123,7 +1177,6 @@
             }
         };
 
-        // رفع أو استبدال الشعار الاختياري (صلاحية حصرية لمديرة المنصة فقط)
         document.getElementById('site-logo-input').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
@@ -1317,7 +1370,6 @@
             const userInp = document.getElementById('teacher-login-user').value.trim();
             const passInp = document.getElementById('teacher-login-pass').value.trim();
 
-            // التحقق الحقيقي من قاعدة البيانات لمستند الرابط الحالي فقط
             const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'sites', currentSiteId));
             if (
                 snap.exists() &&
@@ -1382,8 +1434,8 @@
         });
 
         window.toggleSiteSubmissionsStatus = async function() {
-            if (!isTeacherAuthorizedForCurrentSite()) {
-                showToast('صلاحية مرفوضة: هذا الإجراء متاح لصاحبة الرابط فقط.', true);
+            if (!canManageCurrentSitePosts()) {
+                showToast('صلاحية مرفوضة: هذا الإجراء متاح لصاحبة الرابط أو مديرة المنصة فقط.', true);
                 return;
             }
             const siteRef = doc(db, 'artifacts', appId, 'public', 'data', 'sites', currentSiteId);
@@ -1391,7 +1443,7 @@
             if (!snap.exists()) return;
             const nextState = !(snap.data().isOpen !== false);
             await updateDoc(siteRef, { isOpen: nextState, updatedAtMillis: Date.now() });
-            showToast(nextState ? 'تم إعادة فتح استقبال المشاركات في رابطكِ.' : 'تم إيقاف استقبال المشاركات مؤقتاً في رابطكِ.');
+            showToast(nextState ? 'تم إعادة فتح استقبال المشاركات.' : 'تم إيقاف استقبال المشاركات مؤقتاً.');
         };
 
         function renderTeacherPostsList() {
@@ -1455,7 +1507,7 @@
         }
 
         window.downloadSinglePost = function(postId) {
-            if (!isTeacherAuthorizedForCurrentSite()) return;
+            if (!canManageCurrentSitePosts()) return;
             const post = sitePosts.find(p => p.id === postId);
             if (!post) return;
 
@@ -1484,7 +1536,7 @@
         };
 
         window.downloadAllSitePostsArchive = function() {
-            if (!isTeacherAuthorizedForCurrentSite()) return;
+            if (!canManageCurrentSitePosts()) return;
             if (sitePosts.length === 0) {
                 showToast('لا توجد مشاركات لتحميلها حالياً.', true);
                 return;
@@ -1512,17 +1564,20 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('تم حفظ سجل جميع مشاركات رابطكِ على جهازكِ.');
+            showToast('تم حفظ سجل جميع مشاركات الرابط على جهازكِ.');
         };
 
-        // نافذة تأكيد الحذف المخصصة
+        // نافذة تأكيد الحذف المخصصة (متاحة لمديرة المنصة وللمعلمة صاحبة الرابط)
         let pendingDeleteAction = null;
         window.confirmSingleDelete = function(postId) {
-            if (!isTeacherAuthorizedForCurrentSite()) return;
+            if (!canManageCurrentSitePosts()) {
+                showToast('صلاحية الحذف متاحة لمديرة المنصة أو المعلمة صاحبة الرابط فقط.', true);
+                return;
+            }
             pendingDeleteAction = async () => {
                 await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `posts_${currentSiteId}`, postId));
                 selectedPostIds.delete(postId);
-                showToast('تم حذف المشاركة من رابطكِ بنجاح.');
+                showToast('تم حذف المشاركة بنجاح.');
             };
             document.getElementById('confirm-message').textContent = 'هل أنتِ متأكدة من حذف هذه المشاركة نهائياً من قاعدة البيانات؟';
             document.getElementById('confirm-modal').classList.remove('hidden');
@@ -1530,7 +1585,7 @@
         };
 
         window.confirmBulkDelete = function() {
-            if (!isTeacherAuthorizedForCurrentSite() || selectedPostIds.size === 0) return;
+            if (!canManageCurrentSitePosts() || selectedPostIds.size === 0) return;
             pendingDeleteAction = async () => {
                 for (const id of selectedPostIds) {
                     await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `posts_${currentSiteId}`, id));
@@ -1647,9 +1702,8 @@
             e.preventDefault();
             if (!currentUser) return;
 
-            // التحقق من أن استقبال المشاركات مفتوح في هذا الرابط
             const siteSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'sites', currentSiteId));
-            if (siteSnap.exists() && siteSnap.data().isOpen === false && !isTeacherAuthorizedForCurrentSite() && !isSuperAdmin) {
+            if (siteSnap.exists() && siteSnap.data().isOpen === false && !canManageCurrentSitePosts()) {
                 showToast('عذراً، استقبال المشاركات مغلق حالياً في هذا الرابط.', true);
                 applySiteConfigToUI();
                 return;
@@ -1672,7 +1726,6 @@
             const btn = document.getElementById('submit-post-btn');
             btn.disabled = true;
             try {
-                // الحفظ في المجموعة المعزولة الخاصة بهذا الرابط فقط
                 await addDoc(collection(db, 'artifacts', appId, 'public', 'data', `posts_${currentSiteId}`), {
                     siteId: currentSiteId,
                     author,
