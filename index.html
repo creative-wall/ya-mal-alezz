@@ -49,7 +49,6 @@
         }
     </script>
     <style>
-        /* زخارف إسلامية ووطنية خفيفة في الخلفية */
         .bg-pattern {
             background-color: #f8faf9;
             background-image: radial-gradient(#006C35 0.6px, transparent 0.6px), radial-gradient(#C5A059 0.6px, #f8faf9 0.6px);
@@ -179,7 +178,11 @@
                         <span class="text-xs font-bold text-saudi-primary">مرحباً بكِ يا مديرة المنصة (صلاحية الحذف والإدارة مفعّلة على جميع المشاركات)</span>
                         <h4 class="font-black text-saudi-dark text-sm sm:text-base">إجمالي المواقع المستقلة: <span id="total-sites-count" class="text-gold-dark">0</span> موقع</h4>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="openPostsManagementAsAdmin()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow cursor-pointer">
+                            <i class="fa-solid fa-list-check"></i>
+                            <span>إدارة مشاركات الرابط الحالي</span>
+                        </button>
                         <button onclick="resetSiteForm()" class="bg-saudi-primary hover:bg-saudi-dark text-white text-xs font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow cursor-pointer">
                             <i class="fa-solid fa-plus"></i>
                             <span>إنشاء رابط معلمة جديد</span>
@@ -326,10 +329,18 @@
             <div id="teacher-dashboard-view" class="hidden p-5 sm:p-6 overflow-y-auto space-y-5">
                 <!-- شريط الإحصائيات والتحكم -->
                 <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200">
-                    <div class="flex items-center gap-4">
-                        <div class="bg-saudi-primary text-white px-4 py-2 rounded-xl text-center">
-                            <span class="block text-[10px] text-emerald-100">إجمالي مشاركاتكِ</span>
-                            <span id="teacher-total-posts" class="text-xl font-black">0</span>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="bg-saudi-primary text-white px-3.5 py-2 rounded-xl text-center">
+                            <span class="block text-[10px] text-emerald-100">الإجمالي الكلي</span>
+                            <span id="teacher-total-posts" class="text-lg font-black">0</span>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 text-saudi-dark px-3 py-2 rounded-xl text-center">
+                            <span class="block text-[10px] text-saudi-primary font-bold">الطلاب والطالبات</span>
+                            <span id="teacher-students-posts-count" class="text-lg font-black">0</span>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 text-saudi-dark px-3 py-2 rounded-xl text-center">
+                            <span class="block text-[10px] text-gold-dark font-bold">منسوبات المدرسة</span>
+                            <span id="teacher-staff-posts-count" class="text-lg font-black">0</span>
                         </div>
                         <div>
                             <h4 id="teacher-dash-school" class="font-black text-saudi-dark text-sm"></h4>
@@ -515,7 +526,7 @@
                 </div>
                 <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
                     <div id="live-messages-count" class="text-2xl sm:text-3xl font-black text-gold">0</div>
-                    <div class="text-xs sm:text-sm text-emerald-100 mt-1">رسالة فخر من طالباتنا</div>
+                    <div class="text-xs sm:text-sm text-emerald-100 mt-1">إجمالي مشاركات الفخر</div>
                 </div>
                 <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-4 border border-white/10">
                     <div class="text-2xl sm:text-3xl font-black text-gold">100%</div>
@@ -555,7 +566,7 @@
                     <i class="fa-solid fa-feather-pointed"></i>
                 </div>
                 <h3 class="text-xl font-black text-saudi-dark mb-2">التعبير الإبداعي الهادف</h3>
-                <p class="text-sm text-slate-600 leading-relaxed">إتاحة مساحة آمنة وتفاعلية للطالبات للتعبير عن مشاعرهن الوطنية بالكلمة الصادقة والصورة والصوت.</p>
+                <p class="text-sm text-slate-600 leading-relaxed">إتاحة مساحة آمنة وتفاعلية للطالبات ومنسوبات المدرسة للتعبير عن مشاعرهن الوطنية بالكلمة والصورة والفيديو والصوت.</p>
             </div>
         </div>
     </section>
@@ -680,7 +691,7 @@
         <div class="text-center max-w-3xl mx-auto mb-10">
             <span class="text-saudi-primary font-extrabold text-sm bg-saudi-accent px-4 py-1.5 rounded-full">حائط الوفاء والفخر</span>
             <h2 class="text-3xl sm:text-4xl font-black text-saudi-dark mt-3 mb-3">عبّري عن فخركِ ورسالتكِ لأبطال الوطن</h2>
-            <p class="text-slate-600 text-sm sm:text-base">سطّري رسالة حب للوطن أو دعوة صادقة لأبطال قواتنا المسلحة بالنص أو الصورة أو الصوت</p>
+            <p class="text-slate-600 text-sm sm:text-base">سطّري رسالة حب للوطن أو دعوة صادقة لأبطال قواتنا المسلحة بالنص أو الصورة أو الفيديو أو الصوت</p>
         </div>
 
         <!-- تنبيه إغلاق استقبال المشاركات عند إيقافه من المعلمة -->
@@ -695,13 +706,38 @@
         <!-- نموذج إرسال المشاركة -->
         <div id="submission-form-wrapper" class="bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 mb-12 max-w-3xl mx-auto">
             <form id="post-form" class="space-y-5">
+                <!-- اختيار القسم (الطلاب والطالبات / منسوبات المدرسة) -->
+                <div>
+                    <label class="block text-xs font-extrabold text-saudi-dark mb-2">اختاري قسم المشاركة <span class="text-red-500">*</span></label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" data-pcat="students" onclick="selectPostCategory('students')" class="pcat-btn active p-3 rounded-2xl border-2 border-saudi-primary bg-saudi-primary text-white font-bold text-xs sm:text-sm flex items-center gap-3 text-right transition cursor-pointer shadow-sm">
+                            <div class="w-9 h-9 rounded-xl bg-white/15 text-gold flex items-center justify-center text-base shrink-0">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <div>
+                                <span class="block font-black">مشاركات الطلاب والطالبات</span>
+                                <span class="block text-[11px] opacity-85 font-normal">عبارات، صور، فيديو، تسجيل صوتي</span>
+                            </div>
+                        </button>
+                        <button type="button" data-pcat="staff" onclick="selectPostCategory('staff')" class="pcat-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:border-gold font-bold text-xs sm:text-sm flex items-center gap-3 text-right transition cursor-pointer">
+                            <div class="w-9 h-9 rounded-xl bg-amber-100 text-gold-dark flex items-center justify-center text-base shrink-0">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                            </div>
+                            <div>
+                                <span class="block font-black">مشاركات منسوبات المدرسة</span>
+                                <span class="block text-[11px] text-slate-500 font-normal">المعلمات والإداريات ومنسوبات المدرسة</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="grid sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-extrabold text-saudi-dark mb-1.5">اسم الطالبة / المشاركة <span class="text-red-500">*</span></label>
-                        <input type="text" id="post-author" required maxlength="60" placeholder="اكتبي اسمكِ الكريم..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-saudi-primary outline-none text-sm font-bold">
+                        <label id="post-author-label" class="block text-xs font-extrabold text-saudi-dark mb-1.5">اسم الطالب / الطالبة <span class="text-red-500">*</span></label>
+                        <input type="text" id="post-author" required maxlength="60" placeholder="اكتب الاسم الكريم..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-saudi-primary outline-none text-sm font-bold">
                     </div>
                     <div>
-                        <label class="block text-xs font-extrabold text-saudi-dark mb-1.5">الصف / الصفة (اختياري)</label>
+                        <label id="post-grade-label" class="block text-xs font-extrabold text-saudi-dark mb-1.5">الصف الدراسي (اختياري)</label>
                         <input type="text" id="post-grade" maxlength="40" placeholder="مثال: ثالث متوسط / أولى ثانوي..." class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-saudi-primary outline-none text-sm">
                     </div>
                 </div>
@@ -709,14 +745,18 @@
                 <!-- اختيار نوع المشاركة -->
                 <div>
                     <label class="block text-xs font-extrabold text-saudi-dark mb-2">نوع المشاركة</label>
-                    <div class="grid grid-cols-3 gap-2.5">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                         <button type="button" data-ptype="text" onclick="selectPostType('text')" class="ptype-btn active py-2.5 px-3 rounded-xl border-2 border-saudi-primary bg-saudi-primary text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-pen-fancy"></i>
-                            <span>رسالة نصية</span>
+                            <span>عبارة نصية</span>
                         </button>
                         <button type="button" data-ptype="image" onclick="selectPostType('image')" class="ptype-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-regular fa-image"></i>
                             <span>صورة / تصميم</span>
+                        </button>
+                        <button type="button" data-ptype="video" onclick="selectPostType('video')" class="ptype-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-video"></i>
+                            <span>مقطع فيديو</span>
                         </button>
                         <button type="button" data-ptype="audio" onclick="selectPostType('audio')" class="ptype-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-microphone"></i>
@@ -727,19 +767,32 @@
 
                 <!-- نص الرسالة -->
                 <div>
-                    <label id="post-text-label" class="block text-xs font-extrabold text-saudi-dark mb-1.5">رسالتكِ للوطن وأبطاله <span class="text-red-500">*</span></label>
-                    <textarea id="post-content" rows="3" maxlength="800" placeholder="اكتبي هنا عبارة فخر، دعاءً لأبطالنا البواسل، أو كلمة حب لوطننا الغالي..." class="w-full p-4 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-saudi-primary outline-none text-sm leading-relaxed"></textarea>
+                    <label id="post-text-label" class="block text-xs font-extrabold text-saudi-dark mb-1.5">رسالتك للوطن وأبطاله <span class="text-red-500">*</span></label>
+                    <textarea id="post-content" rows="3" maxlength="800" placeholder="اكتب هنا عبارة فخر، دعاءً لأبطالنا البواسل، أو كلمة حب لوطننا الغالي..." class="w-full p-4 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-saudi-primary outline-none text-sm leading-relaxed"></textarea>
                 </div>
 
                 <!-- رفع صورة -->
                 <div id="post-image-box" class="hidden space-y-2">
                     <label class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-gold rounded-2xl bg-amber-50/40 hover:bg-amber-50 cursor-pointer">
                         <i class="fa-solid fa-cloud-arrow-up text-2xl text-gold-dark mb-1"></i>
-                        <span class="text-xs font-bold text-saudi-dark">اضغطي لاختيار صورة أو تصميم وطني</span>
+                        <span class="text-xs font-bold text-saudi-dark">اضغط لاختيار صورة أو تصميم وطني</span>
                         <input type="file" id="post-image-file" accept="image/*" class="hidden">
                     </label>
                     <div id="post-image-preview-wrap" class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 max-h-60 flex justify-center">
                         <img id="post-image-preview" src="" alt="" class="max-h-60 object-contain">
+                        <button type="button" onclick="clearPostMedia()" class="absolute top-2 left-2 bg-red-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+
+                <!-- رفع مقطع فيديو -->
+                <div id="post-video-box" class="hidden space-y-2">
+                    <label class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-saudi-primary/50 rounded-2xl bg-saudi-accent/40 hover:bg-saudi-accent/70 cursor-pointer">
+                        <i class="fa-solid fa-film text-2xl text-saudi-primary mb-1"></i>
+                        <span class="text-xs font-bold text-saudi-dark">اضغط لاختيار مقطع فيديو وطني قصير (أقل من 750 كيلوبايت)</span>
+                        <input type="file" id="post-video-file" accept="video/*" class="hidden">
+                    </label>
+                    <div id="post-video-preview-wrap" class="hidden relative rounded-xl overflow-hidden border border-slate-200 bg-black">
+                        <video id="post-video-preview" controls class="w-full max-h-60"></video>
                         <button type="button" onclick="clearPostMedia()" class="absolute top-2 left-2 bg-red-600 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
                     </div>
                 </div>
@@ -775,22 +828,101 @@
                 <i class="fa-solid fa-shield-halved text-gold text-lg"></i>
                 <span id="moderator-bar-message">وضع الإشراف مفعّل: يمكنكِ الآن حذف أي مشاركة أو حفظها مباشرة من البطاقات بالأسفل.</span>
             </div>
-            <button onclick="openTeacherLoginModal()" id="moderator-manage-btn" class="bg-gold hover:bg-gold-dark text-saudi-dark text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition cursor-pointer">
+            <button onclick="openPostsManagementAsAdmin()" id="moderator-manage-btn" class="bg-gold hover:bg-gold-dark text-saudi-dark text-xs font-extrabold px-3.5 py-1.5 rounded-xl transition cursor-pointer">
                 لوحة التحكم والتحديد المتعدد
             </button>
         </div>
 
-        <!-- شبكة عرض المشاركات الخاصة بهذا الرابط فقط -->
+        <!-- بطاقات إحصائيات الأقسام المنفصلة -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10 max-w-4xl mx-auto">
+            <div class="bg-white rounded-2xl p-4 shadow-md border border-slate-200 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-saudi-accent text-saudi-primary flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div>
+                    <span class="block text-xs text-slate-500 font-bold">إجمالي جميع المشاركات</span>
+                    <strong id="stat-total-all" class="text-2xl font-black text-saudi-dark">0</strong>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-md border border-saudi-primary/30 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-saudi-primary text-white flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div>
+                    <span class="block text-xs text-slate-500 font-bold">مشاركات الطلاب والطالبات</span>
+                    <strong id="stat-total-students" class="text-2xl font-black text-saudi-primary">0</strong>
+                </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 shadow-md border border-gold/50 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-amber-50 text-gold-dark flex items-center justify-center text-lg shrink-0">
+                    <i class="fa-solid fa-chalkboard-user"></i>
+                </div>
+                <div>
+                    <span class="block text-xs text-slate-500 font-bold">مشاركات منسوبات المدرسة</span>
+                    <strong id="stat-total-staff" class="text-2xl font-black text-gold-dark">0</strong>
+                </div>
+            </div>
+        </div>
+
         <div id="posts-loading" class="text-center py-10 text-slate-500 text-sm">
             <i class="fa-solid fa-spinner fa-spin text-saudi-primary text-xl mb-2 block"></i>
             جاري تحميل رسائل الفخر...
         </div>
-        <div id="posts-empty" class="hidden text-center py-12 bg-white rounded-3xl border border-slate-200 max-w-xl mx-auto px-4">
-            <i class="fa-solid fa-feather-pointed text-3xl text-gold mb-2"></i>
-            <h4 class="font-black text-saudi-dark">لا توجد مشاركات في هذا الرابط بعد</h4>
-            <p class="text-xs text-slate-500 mt-1">كوني أول من يسطّر رسالة فخر واعتزاز للوطن وأبطاله!</p>
+
+        <!-- الأقسام الرئيسية المنفصلة للمشاركات -->
+        <div id="posts-sections-wrapper" class="hidden space-y-14">
+            <!-- القسم الأول: مشاركات الطلاب والطالبات -->
+            <div id="section-students-posts" class="space-y-6">
+                <div class="bg-gradient-to-l from-saudi-dark to-saudi-primary text-white p-5 rounded-3xl shadow-lg border border-gold/40 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-gold text-saudi-dark flex items-center justify-center text-xl font-black shrink-0 shadow">
+                            <i class="fa-solid fa-user-graduate"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-gold-light">1. مشاركات الطلاب والطالبات</h3>
+                            <p class="text-xs text-emerald-100">عبارات الفخر، الصور، مقاطع الفيديو، والتسجيلات الصوتية المقدمة من الطلاب والطالبات</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-gold-light">
+                        عدد المشاركات: <span id="header-count-students" class="text-white">0</span>
+                    </div>
+                </div>
+
+                <div id="empty-students-posts" class="hidden text-center py-10 bg-white rounded-3xl border border-slate-200 max-w-xl mx-auto px-4">
+                    <i class="fa-solid fa-user-graduate text-2xl text-saudi-primary mb-2"></i>
+                    <h4 class="font-black text-saudi-dark text-sm">لا توجد مشاركات في قسم الطلاب والطالبات بعد</h4>
+                    <p class="text-xs text-slate-500 mt-1">كونوا أول من يضيف عبارة أو صورة أو فيديو أو تسجيلاً صوتياً للوطن!</p>
+                </div>
+
+                <div id="grid-students-posts" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+
+            <!-- القسم الثاني: مشاركات منسوبات المدرسة -->
+            <div id="section-staff-posts" class="space-y-6">
+                <div class="bg-gradient-to-l from-saudi-dark via-emerald-900 to-amber-900 text-white p-5 rounded-3xl shadow-lg border border-gold/50 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-gold text-saudi-dark flex items-center justify-center text-xl font-black shrink-0 shadow">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg sm:text-xl font-black text-gold-light">2. مشاركات منسوبات المدرسة</h3>
+                            <p class="text-xs text-amber-100">كلمات الفخر والاعتزاز المقدمة من المعلمات والإداريات وجميع منسوبات المدرسة</p>
+                        </div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm border border-gold/40 px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold text-gold-light">
+                        عدد المشاركات: <span id="header-count-staff" class="text-white">0</span>
+                    </div>
+                </div>
+
+                <div id="empty-staff-posts" class="hidden text-center py-10 bg-white rounded-3xl border border-slate-200 max-w-xl mx-auto px-4">
+                    <i class="fa-solid fa-chalkboard-user text-2xl text-gold-dark mb-2"></i>
+                    <h4 class="font-black text-saudi-dark text-sm">لا توجد مشاركات في قسم منسوبات المدرسة بعد</h4>
+                    <p class="text-xs text-slate-500 mt-1">يسعدنا استقبال كلمات المعلمات والإداريات وجميع منسوبات المدرسة!</p>
+                </div>
+
+                <div id="grid-staff-posts" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
         </div>
-        <div id="posts-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
     <!-- تذييل الصفحة -->
@@ -803,7 +935,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, where } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // إعدادات Firebase للمشروع
         const firebaseConfig = {
@@ -847,6 +979,7 @@
         let sitePosts = [];
         let selectedPostIds = new Set();
         let pendingFormLogoData = null;
+        let selectedPostCategory = 'students';
         let selectedPostType = 'text';
         let preparedPostMedia = null;
         let mediaRecorder = null;
@@ -855,18 +988,26 @@
         let recSeconds = 0;
 
         // إشعار عائم مخصص
-        window.showToast = function(msg, isError = false) {
+        window.showToast = function(message, isError = false) {
             const container = document.getElementById('toast-container');
-            const el = document.createElement('div');
-            el.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 border transition-all ${
-                isError ? 'bg-red-900 text-white border-red-400' : 'bg-saudi-dark text-white border-gold'
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-2xl border text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all transform translate-y-0 ${
+                isError
+                    ? 'bg-red-950 text-white border-red-400'
+                    : 'bg-saudi-dark text-white border-gold'
             }`;
-            el.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation text-red-300' : 'fa-circle-check text-gold'} text-base"></i><span>${msg}</span>`;
-            container.appendChild(el);
-            setTimeout(() => el.remove(), 4000);
+            toast.innerHTML = `
+                <i class="fa-solid ${isError ? 'fa-circle-exclamation text-red-400' : 'fa-circle-check text-gold'} text-base shrink-0"></i>
+                <span>${escapeHTML(message)}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', '-translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3800);
         };
 
-        // التحقق الصارم من ملكية المعلمة للرابط الحالي فقط
+        // دوال التحقق الصارمة من الصلاحيات
         function isTeacherAuthorizedForCurrentSite() {
             return Boolean(
                 authenticatedTeacherSiteId &&
@@ -876,98 +1017,82 @@
             );
         }
 
-        // التحقق المشترك: هل المستخدم الحالي هو مديرة المنصة أو المعلمة صاحبة الرابط؟
         function canManageCurrentSitePosts() {
-            return isSuperAdmin || isTeacherAuthorizedForCurrentSite();
+            return Boolean(isSuperAdmin || isTeacherAuthorizedForCurrentSite());
         }
 
-        // تحديث واجهة رأس الموقع والشعار الاختياري وأزرار الإشراف
+        // تحديث واجهة الموقع ببيانات المدرسة والشعار وحالة الإشراف
         function applySiteConfigToUI() {
-            const cleanRoleLabel = (currentSiteConfig.roleLabel || 'المعلمة').replace(/:+$/, '').trim();
-            document.getElementById('display-school-name').textContent = currentSiteConfig.schoolName || 'مدرسة المبادرة';
-            document.getElementById('display-principal-name').textContent = currentSiteConfig.principalName || 'مديرة المدرسة';
-            document.getElementById('display-role-label').textContent = `${cleanRoleLabel}:`;
-            document.getElementById('display-teacher-name').textContent = currentSiteConfig.teacherName || 'معلمة المبادرة';
+            const rawRole = (currentSiteConfig.roleLabel || 'المعلمة').replace(/:+$/, '').trim();
+            document.getElementById('display-school-name').textContent = currentSiteConfig.schoolName || 'الثانوية / المتوسطة النموذجية';
+            document.getElementById('display-principal-name').textContent = currentSiteConfig.principalName || 'أ. الفاضلة مديرة المدرسة';
+            document.getElementById('display-role-label').textContent = `${rawRole}:`;
+            document.getElementById('display-teacher-name').textContent = currentSiteConfig.teacherName || 'أ. معلمة المبادرة';
 
-            // عرض شعار المدرسة فقط إذا أضافته مديرة المنصة لهذا الرابط
+            // شعار المدرسة الاختياري (يظهر فقط إذا أضافته المشرفة لهذا الرابط)
             const logoBanner = document.getElementById('school-logo-banner');
             const logoImg = document.getElementById('display-school-logo');
-            const bannerTitle = document.getElementById('banner-school-title');
             if (currentSiteConfig.schoolLogoUrl && currentSiteConfig.schoolLogoUrl.trim() !== '') {
                 logoImg.src = currentSiteConfig.schoolLogoUrl;
-                bannerTitle.textContent = currentSiteConfig.schoolName || '';
+                document.getElementById('banner-school-title').textContent = currentSiteConfig.schoolName || '';
                 logoBanner.classList.remove('hidden');
             } else {
                 logoImg.src = '';
                 logoBanner.classList.add('hidden');
             }
 
-            // تحديث حالة استقبال المشاركات
+            // تحديث بيانات لوحة المعلمة
+            document.getElementById('teacher-dash-school').textContent = currentSiteConfig.schoolName || '';
+            document.getElementById('teacher-dash-name').textContent = `${rawRole}: ${currentSiteConfig.teacherName || ''}`;
+            document.getElementById('teacher-role-input').value = rawRole;
+            document.getElementById('teacher-name-edit-input').value = currentSiteConfig.teacherName || '';
+            const presets = ['المعلمة', 'المعلمات', 'المشرفة', 'المنسقة', 'إعداد وتنفيذ المعلمة'];
+            document.getElementById('teacher-role-select').value = presets.includes(rawRole) ? rawRole : 'custom';
+
+            // تحديث زر إيقاف / إعادة فتح استقبال المشاركات
             const isOpen = currentSiteConfig.isOpen !== false;
-            const formWrap = document.getElementById('submission-form-wrapper');
-            const closedBanner = document.getElementById('submissions-closed-banner');
             const toggleBtn = document.getElementById('toggle-submissions-btn');
             const toggleIcon = document.getElementById('toggle-submissions-icon');
             const toggleText = document.getElementById('toggle-submissions-text');
-
             if (isOpen) {
                 toggleBtn.className = 'bg-amber-500 hover:bg-amber-600 text-saudi-dark text-xs font-extrabold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow cursor-pointer';
                 toggleIcon.className = 'fa-solid fa-lock';
                 toggleText.textContent = 'إيقاف استقبال المشاركات';
-                formWrap.classList.remove('hidden');
-                closedBanner.classList.add('hidden');
             } else {
                 toggleBtn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow cursor-pointer';
                 toggleIcon.className = 'fa-solid fa-lock-open';
                 toggleText.textContent = 'إعادة فتح استقبال المشاركات';
-                if (!canManageCurrentSitePosts()) {
-                    formWrap.classList.add('hidden');
-                    closedBanner.classList.remove('hidden');
-                } else {
-                    formWrap.classList.remove('hidden');
-                    closedBanner.classList.add('hidden');
-                }
+            }
+
+            // إظهار / إخفاء نموذج الإرسال للزوار بناءً على حالة الاستقبال
+            const formWrapper = document.getElementById('submission-form-wrapper');
+            const closedBanner = document.getElementById('submissions-closed-banner');
+            if (!isOpen && !canManageCurrentSitePosts()) {
+                formWrapper.classList.add('hidden');
+                closedBanner.classList.remove('hidden');
+            } else {
+                formWrapper.classList.remove('hidden');
+                closedBanner.classList.add('hidden');
             }
 
             // تحديث أزرار الشريط العلوي وشريط الإشراف
-            document.getElementById('super-admin-btn-text').textContent = isSuperAdmin ? 'لوحة المشرفة (مفعّلة)' : 'إدارة المنصة (المشرفة)';
-
             const modBar = document.getElementById('moderator-active-bar');
-            const modMsg = document.getElementById('moderator-bar-message');
-            const modBtn = document.getElementById('moderator-manage-btn');
-
             if (canManageCurrentSitePosts()) {
                 modBar.classList.remove('hidden');
-                if (isSuperAdmin) {
-                    modMsg.textContent = 'وضع مديرة المنصة مفعّل: يمكنكِ حذف أي مشاركة أو حفظها مباشرة من البطاقات بالأسفل.';
-                    modBtn.textContent = 'فتح لوحة الإدارة العامة';
-                    modBtn.onclick = () => openSuperAdminModal();
-                } else {
-                    modMsg.textContent = `وضع ${cleanRoleLabel} مفعّل: يمكنكِ حذف أي مشاركة أو حفظها مباشرة من البطاقات بالأسفل.`;
-                    modBtn.textContent = 'لوحة التحكم والتحديد المتعدد';
-                    modBtn.onclick = () => openTeacherLoginModal();
-                }
+                document.getElementById('moderator-bar-message').textContent = isSuperAdmin
+                    ? 'وضع مديرة المنصة مفعّل: يمكنكِ حذف أو حفظ أي مشاركة مباشرة من البطاقات أو من لوحة التحكم.'
+                    : `وضع إشراف (${rawRole}) مفعّل: يمكنكِ إدارة وحذف وحفظ مشاركات رابطكِ.`;
             } else {
                 modBar.classList.add('hidden');
             }
 
-            // مزامنة بيانات لوحة تحكم المعلمة إذا كانت مسجلة دخول على هذا الرابط
-            if (isTeacherAuthorizedForCurrentSite()) {
-                document.getElementById('teacher-btn-text').textContent = `لوحة ${cleanRoleLabel}`;
-                document.getElementById('teacher-dash-school').textContent = currentSiteConfig.schoolName;
-                document.getElementById('teacher-dash-name').textContent = `${cleanRoleLabel}: ${currentSiteConfig.teacherName}`;
-                document.getElementById('teacher-role-input').value = cleanRoleLabel;
-                document.getElementById('teacher-name-edit-input').value = currentSiteConfig.teacherName;
-                const presets = ['المعلمة', 'المعلمات', 'المشرفة', 'المنسقة', 'إعداد وتنفيذ المعلمة'];
-                document.getElementById('teacher-role-select').value = presets.includes(cleanRoleLabel) ? cleanRoleLabel : 'custom';
-            } else {
-                document.getElementById('teacher-btn-text').textContent = `دخول ${cleanRoleLabel}`;
-            }
+            document.getElementById('teacher-btn-text').textContent = isTeacherAuthorizedForCurrentSite() ? 'لوحة المعلمة (مفعّلة)' : 'دخول المعلمة';
+            document.getElementById('super-admin-btn-text').textContent = isSuperAdmin ? 'لوحة المشرفة (مفعّلة)' : 'إدارة المنصة (المشرفة)';
 
             renderPublicPosts();
         }
 
-        // الاتصال بقاعدة البيانات
+        // تهيئة المصادقة مع Firebase
         async function initFirebase() {
             try {
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
@@ -975,9 +1100,9 @@
                 } else {
                     await signInAnonymously(auth);
                 }
-            } catch (e) {
-                console.error(e);
-                showToast('حدث خطأ في الاتصال بالخادم، يرجى تحديث الصفحة.', true);
+            } catch (err) {
+                console.error('خطأ في تهيئة الاتصال:', err);
+                showToast('تعذّر الاتصال بقاعدة البيانات، يرجى تحديث الصفحة.', true);
             }
         }
 
@@ -1035,17 +1160,30 @@
                 snap.forEach(d => {
                     const data = d.data();
                     if (data.siteId && data.siteId !== currentSiteId) return;
-                    list.push({ id: d.id, ...data });
+                    const normalizedCat = data.category === 'staff' ? 'staff' : 'students';
+                    list.push({ id: d.id, ...data, category: normalizedCat });
                 });
                 list.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
                 sitePosts = list;
 
+                const studentsCount = sitePosts.filter(p => p.category === 'students').length;
+                const staffCount = sitePosts.filter(p => p.category === 'staff').length;
+
                 document.getElementById('posts-loading').classList.add('hidden');
+                document.getElementById('posts-sections-wrapper').classList.remove('hidden');
                 document.getElementById('live-messages-count').textContent = sitePosts.length;
                 document.getElementById('teacher-total-posts').textContent = sitePosts.length;
+                document.getElementById('teacher-students-posts-count').textContent = studentsCount;
+                document.getElementById('teacher-staff-posts-count').textContent = staffCount;
+
+                document.getElementById('stat-total-all').textContent = sitePosts.length;
+                document.getElementById('stat-total-students').textContent = studentsCount;
+                document.getElementById('stat-total-staff').textContent = staffCount;
+                document.getElementById('header-count-students').textContent = studentsCount;
+                document.getElementById('header-count-staff').textContent = staffCount;
 
                 renderPublicPosts();
-                if (isTeacherAuthorizedForCurrentSite()) {
+                if (canManageCurrentSitePosts()) {
                     renderTeacherPostsList();
                 }
             });
@@ -1056,68 +1194,87 @@
             return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
-        function renderPublicPosts() {
-            const grid = document.getElementById('posts-grid');
-            const emptyBox = document.getElementById('posts-empty');
-            grid.innerHTML = '';
+        function buildPostCardElement(post, showModeratorButtons) {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-3xl p-6 shadow-md border border-slate-100 hover:border-gold/50 transition flex flex-col justify-between';
 
-            if (sitePosts.length === 0) {
-                emptyBox.classList.remove('hidden');
-                return;
+            let mediaHtml = '';
+            if (post.type === 'image' && post.mediaUrl) {
+                mediaHtml = `<div class="my-3 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200"><img src="${post.mediaUrl}" alt="" class="w-full max-h-64 object-contain mx-auto"></div>`;
+            } else if (post.type === 'video' && post.mediaUrl) {
+                mediaHtml = `<div class="my-3 rounded-2xl overflow-hidden bg-black border border-slate-200"><video src="${post.mediaUrl}" controls preload="metadata" class="w-full max-h-64"></video></div>`;
+            } else if (post.type === 'audio' && post.mediaUrl) {
+                mediaHtml = `<div class="my-3 p-2.5 rounded-2xl bg-saudi-accent/60 border border-saudi-primary/20"><audio src="${post.mediaUrl}" controls class="w-full h-9"></audio></div>`;
             }
-            emptyBox.classList.add('hidden');
+
+            const catBadgeHtml = post.category === 'staff'
+                ? `<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-50 text-gold-dark border border-gold/30">منسوبات المدرسة</span>`
+                : `<span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-saudi-accent text-saudi-primary">🇸🇦 الطلاب والطالبات</span>`;
+
+            const moderatorFooterHtml = showModeratorButtons
+                ? `<div class="flex items-center gap-2">
+                    <button type="button" onclick="downloadSinglePost('${post.id}')" class="px-2.5 py-1 rounded-lg bg-saudi-accent hover:bg-emerald-100 text-saudi-primary text-[11px] font-bold transition cursor-pointer flex items-center gap-1">
+                        <i class="fa-solid fa-download"></i>
+                        <span>حفظ</span>
+                    </button>
+                    <button type="button" onclick="confirmSingleDelete('${post.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold transition cursor-pointer flex items-center gap-1">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>حذف</span>
+                    </button>
+                   </div>`
+                : `<span>مبادرة يا مال العز</span>`;
+
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-saudi-primary text-gold font-black flex items-center justify-center text-sm">
+                                ${escapeHTML((post.author || 'ط').charAt(0))}
+                            </div>
+                            <div>
+                                <h4 class="font-black text-saudi-dark text-sm">${escapeHTML(post.author)}</h4>
+                                ${post.grade ? `<span class="text-[11px] text-slate-400 font-semibold">${escapeHTML(post.grade)}</span>` : ''}
+                            </div>
+                        </div>
+                        ${catBadgeHtml}
+                    </div>
+                    ${mediaHtml}
+                    ${post.content ? `<p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHTML(post.content)}</p>` : ''}
+                </div>
+                <div class="pt-3 mt-3 border-t border-slate-50 flex justify-between items-center text-[11px] text-slate-400">
+                    ${moderatorFooterHtml}
+                    <i class="fa-solid fa-heart text-saudi-primary"></i>
+                </div>
+            `;
+            return card;
+        }
+
+        function renderPublicPosts() {
+            const studentsGrid = document.getElementById('grid-students-posts');
+            const staffGrid = document.getElementById('grid-staff-posts');
+            const studentsEmpty = document.getElementById('empty-students-posts');
+            const staffEmpty = document.getElementById('empty-staff-posts');
+
+            studentsGrid.innerHTML = '';
+            staffGrid.innerHTML = '';
 
             const showModeratorButtons = canManageCurrentSitePosts();
+            const studentsList = sitePosts.filter(p => p.category !== 'staff');
+            const staffList = sitePosts.filter(p => p.category === 'staff');
 
-            sitePosts.forEach(post => {
-                const card = document.createElement('div');
-                card.className = 'bg-white rounded-3xl p-6 shadow-md border border-slate-100 hover:border-gold/50 transition flex flex-col justify-between';
+            if (studentsList.length === 0) {
+                studentsEmpty.classList.remove('hidden');
+            } else {
+                studentsEmpty.classList.add('hidden');
+                studentsList.forEach(post => studentsGrid.appendChild(buildPostCardElement(post, showModeratorButtons)));
+            }
 
-                let mediaHtml = '';
-                if (post.type === 'image' && post.mediaUrl) {
-                    mediaHtml = `<div class="my-3 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200"><img src="${post.mediaUrl}" alt="" class="w-full max-h-64 object-contain mx-auto"></div>`;
-                } else if (post.type === 'audio' && post.mediaUrl) {
-                    mediaHtml = `<div class="my-3 p-2.5 rounded-2xl bg-saudi-accent/60 border border-saudi-primary/20"><audio src="${post.mediaUrl}" controls class="w-full h-9"></audio></div>`;
-                }
-
-                // أزرار الحذف والحفظ المباشرة على البطاقة عند دخول مديرة المنصة أو المعلمة صاحبة الرابط
-                const moderatorFooterHtml = showModeratorButtons
-                    ? `<div class="flex items-center gap-2">
-                        <button type="button" onclick="downloadSinglePost('${post.id}')" class="px-2.5 py-1 rounded-lg bg-saudi-accent hover:bg-emerald-100 text-saudi-primary text-[11px] font-bold transition cursor-pointer flex items-center gap-1">
-                            <i class="fa-solid fa-download"></i>
-                            <span>حفظ</span>
-                        </button>
-                        <button type="button" onclick="confirmSingleDelete('${post.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold transition cursor-pointer flex items-center gap-1">
-                            <i class="fa-solid fa-trash-can"></i>
-                            <span>حذف</span>
-                        </button>
-                       </div>`
-                    : `<span>مبادرة يا مال العز</span>`;
-
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-full bg-saudi-primary text-gold font-black flex items-center justify-center text-sm">
-                                    ${escapeHTML((post.author || 'ط').charAt(0))}
-                                </div>
-                                <div>
-                                    <h4 class="font-black text-saudi-dark text-sm">${escapeHTML(post.author)}</h4>
-                                    ${post.grade ? `<span class="text-[11px] text-slate-400 font-semibold">${escapeHTML(post.grade)}</span>` : ''}
-                                </div>
-                            </div>
-                            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-saudi-accent text-saudi-primary">🇸🇦 فخر الوطن</span>
-                        </div>
-                        ${mediaHtml}
-                        ${post.content ? `<p class="text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHTML(post.content)}</p>` : ''}
-                    </div>
-                    <div class="pt-3 mt-3 border-t border-slate-50 flex justify-between items-center text-[11px] text-slate-400">
-                        ${moderatorFooterHtml}
-                        <i class="fa-solid fa-heart text-saudi-primary"></i>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
+            if (staffList.length === 0) {
+                staffEmpty.classList.remove('hidden');
+            } else {
+                staffEmpty.classList.add('hidden');
+                staffList.forEach(post => staffGrid.appendChild(buildPostCardElement(post, showModeratorButtons)));
+            }
         }
 
         // ---------------------------------------------------
@@ -1141,6 +1298,21 @@
             const modal = document.getElementById('super-admin-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+        };
+
+        window.openPostsManagementAsAdmin = function() {
+            closeSuperAdminModal();
+            const modal = document.getElementById('teacher-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (canManageCurrentSitePosts()) {
+                document.getElementById('teacher-login-view').classList.add('hidden');
+                document.getElementById('teacher-dashboard-view').classList.remove('hidden');
+                renderTeacherPostsList();
+            } else {
+                document.getElementById('teacher-login-view').classList.remove('hidden');
+                document.getElementById('teacher-dashboard-view').classList.add('hidden');
+            }
         };
 
         document.getElementById('super-admin-auth-form').addEventListener('submit', (e) => {
@@ -1349,7 +1521,7 @@
             const modal = document.getElementById('teacher-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            if (isTeacherAuthorizedForCurrentSite()) {
+            if (canManageCurrentSitePosts()) {
                 document.getElementById('teacher-login-view').classList.add('hidden');
                 document.getElementById('teacher-dashboard-view').classList.remove('hidden');
                 renderTeacherPostsList();
@@ -1417,7 +1589,7 @@
 
         document.getElementById('teacher-update-label-form').addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!isTeacherAuthorizedForCurrentSite()) {
+            if (!canManageCurrentSitePosts()) {
                 showToast('صلاحية مرفوضة: غير مصرح بهذا التعديل.', true);
                 return;
             }
@@ -1457,18 +1629,23 @@
 
             sitePosts.forEach(post => {
                 const isChecked = selectedPostIds.has(post.id);
+                const catTag = post.category === 'staff'
+                    ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-gold-dark">منسوبات المدرسة</span>'
+                    : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-saudi-accent text-saudi-primary">الطلاب والطالبات</span>';
+                const mediaTypeLabel = post.type === 'image' ? 'صورة' : (post.type === 'video' ? 'فيديو' : 'تسجيل صوتي');
                 const row = document.createElement('div');
                 row.className = 'p-4 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3';
                 row.innerHTML = `
                     <div class="flex items-start gap-3">
                         <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSinglePostSelect('${post.id}', this.checked)" class="mt-1 w-4 h-4 accent-saudi-primary rounded">
                         <div class="space-y-1">
-                            <div class="flex items-center gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <span class="font-black text-saudi-dark text-sm">${escapeHTML(post.author)}</span>
+                                ${catTag}
                                 ${post.grade ? `<span class="text-[11px] bg-slate-100 px-2 py-0.5 rounded-full text-slate-600">${escapeHTML(post.grade)}</span>` : ''}
                             </div>
                             ${post.content ? `<p class="text-xs text-slate-600 leading-relaxed">${escapeHTML(post.content)}</p>` : ''}
-                            ${post.mediaUrl ? `<span class="inline-block text-[10px] font-bold text-saudi-primary bg-saudi-accent px-2 py-0.5 rounded-md">مرفق ${post.type === 'image' ? 'صورة' : 'تسجيل صوتي'}</span>` : ''}
+                            ${post.mediaUrl ? `<span class="inline-block text-[10px] font-bold text-saudi-primary bg-saudi-accent px-2 py-0.5 rounded-md">مرفق ${mediaTypeLabel}</span>` : ''}
                         </div>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
@@ -1512,21 +1689,22 @@
             if (!post) return;
 
             if (post.mediaUrl) {
-                const ext = post.type === 'image' ? 'jpg' : 'webm';
+                const ext = post.type === 'image' ? 'jpg' : (post.type === 'video' ? 'mp4' : 'webm');
                 const a = document.createElement('a');
                 a.href = post.mediaUrl;
-                a.download = `مشاركة_${(post.author || 'طالبة').replace(/\s+/g, '_')}.${ext}`;
+                a.download = `مشاركة_${(post.author || 'مشارك').replace(/\s+/g, '_')}.${ext}`;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
             }
             if (post.content) {
-                const txt = `مبادرة يا مال العز\nالمدرسة: ${currentSiteConfig.schoolName}\nالاسم: ${post.author}\nالصف: ${post.grade || '-'}\n------------------\n${post.content}`;
+                const sectionName = post.category === 'staff' ? 'مشاركات منسوبات المدرسة' : 'مشاركات الطلاب والطالبات';
+                const txt = `مبادرة يا مال العز\nالمدرسة: ${currentSiteConfig.schoolName}\nالقسم: ${sectionName}\nالاسم: ${post.author}\nالصف/الصفة: ${post.grade || '-'}\n------------------\n${post.content}`;
                 const blob = new Blob([txt], { type: 'text/plain;charset=utf-8' });
                 const url = URL.createObjectURL(blob);
                 const a = document.createElement('a');
                 a.href = url;
-                a.download = `رسالة_${(post.author || 'طالبة').replace(/\s+/g, '_')}.txt`;
+                a.download = `رسالة_${(post.author || 'مشارك').replace(/\s+/g, '_')}.txt`;
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
@@ -1541,20 +1719,32 @@
                 showToast('لا توجد مشاركات لتحميلها حالياً.', true);
                 return;
             }
+            const studentsList = sitePosts.filter(p => p.category !== 'staff');
+            const staffList = sitePosts.filter(p => p.category === 'staff');
             const lines = [
                 `سجل مشاركات مبادرة: يا مال العز`,
                 `المدرسة: ${currentSiteConfig.schoolName}`,
                 `مديرة المدرسة: ${currentSiteConfig.principalName}`,
                 `${currentSiteConfig.roleLabel || 'المعلمة'}: ${currentSiteConfig.teacherName}`,
-                `إجمالي المشاركات: ${sitePosts.length}`,
-                `========================================\n`
+                `الإجمالي الكلي: ${sitePosts.length} (الطلاب والطالبات: ${studentsList.length} | منسوبات المدرسة: ${staffList.length})`,
+                `========================================\n`,
+                `أولاً: مشاركات الطلاب والطالبات (${studentsList.length})`,
+                `----------------------------------------`
             ];
-            sitePosts.forEach((p, idx) => {
+            studentsList.forEach((p, idx) => {
                 lines.push(`${idx + 1}. الاسم: ${p.author} (${p.grade || 'بدون صف'})`);
                 if (p.content) lines.push(`   الرسالة: ${p.content}`);
-                if (p.mediaUrl) lines.push(`   [مرفق ${p.type === 'image' ? 'صورة' : 'صوت'}]`);
-                lines.push(`----------------------------------------`);
+                if (p.mediaUrl) lines.push(`   [مرفق ${p.type === 'image' ? 'صورة' : (p.type === 'video' ? 'فيديو' : 'صوت')}]`);
             });
+            lines.push(`\n========================================`);
+            lines.push(`ثانياً: مشاركات منسوبات المدرسة (${staffList.length})`);
+            lines.push(`----------------------------------------`);
+            staffList.forEach((p, idx) => {
+                lines.push(`${idx + 1}. الاسم: ${p.author} (${p.grade || 'منسوبة مدرسة'})`);
+                if (p.content) lines.push(`   الرسالة: ${p.content}`);
+                if (p.mediaUrl) lines.push(`   [مرفق ${p.type === 'image' ? 'صورة' : (p.type === 'video' ? 'فيديو' : 'صوت')}]`);
+            });
+
             const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -1564,10 +1754,10 @@
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
-            showToast('تم حفظ سجل جميع مشاركات الرابط على جهازكِ.');
+            showToast('تم حفظ سجل جميع مشاركات القسمين على جهازكِ.');
         };
 
-        // نافذة تأكيد الحذف المخصصة (متاحة لمديرة المنصة وللمعلمة صاحبة الرابط)
+        // نافذة تأكيد الحذف المخصصة
         let pendingDeleteAction = null;
         window.confirmSingleDelete = function(postId) {
             if (!canManageCurrentSitePosts()) {
@@ -1613,8 +1803,31 @@
         };
 
         // ---------------------------------------------------
-        // 3. إرسال مشاركة جديدة من الطالبات (محفوظة في رابط المعلمة فقط)
+        // 3. إرسال مشاركة جديدة (محفوظة في رابط المعلمة والقسم المحدد فقط)
         // ---------------------------------------------------
+        window.selectPostCategory = function(cat) {
+            selectedPostCategory = cat;
+            document.querySelectorAll('.pcat-btn').forEach(btn => {
+                if (btn.dataset.pcat === cat) {
+                    btn.className = 'pcat-btn active p-3 rounded-2xl border-2 border-saudi-primary bg-saudi-primary text-white font-bold text-xs sm:text-sm flex items-center gap-3 text-right transition cursor-pointer shadow-sm';
+                } else {
+                    btn.className = 'pcat-btn p-3 rounded-2xl border-2 border-slate-200 bg-slate-50 text-slate-700 hover:border-gold font-bold text-xs sm:text-sm flex items-center gap-3 text-right transition cursor-pointer';
+                }
+            });
+
+            if (cat === 'staff') {
+                document.getElementById('post-author-label').innerHTML = 'اسم منسوبة المدرسة <span class="text-red-500">*</span>';
+                document.getElementById('post-author').placeholder = 'مثال: أ. نورة العتيبي...';
+                document.getElementById('post-grade-label').textContent = 'المسمى الوظيفي / التخصص (اختياري)';
+                document.getElementById('post-grade').placeholder = 'مثال: معلمة / إدارية / وكيلة...';
+            } else {
+                document.getElementById('post-author-label').innerHTML = 'اسم الطالب / الطالبة <span class="text-red-500">*</span>';
+                document.getElementById('post-author').placeholder = 'اكتب الاسم الكريم...';
+                document.getElementById('post-grade-label').textContent = 'الصف الدراسي (اختياري)';
+                document.getElementById('post-grade').placeholder = 'مثال: ثالث متوسط / أولى ثانوي...';
+            }
+        };
+
         window.selectPostType = function(type) {
             selectedPostType = type;
             clearPostMedia();
@@ -1626,6 +1839,7 @@
                 }
             });
             document.getElementById('post-image-box').classList.toggle('hidden', type !== 'image');
+            document.getElementById('post-video-box').classList.toggle('hidden', type !== 'video');
             document.getElementById('post-audio-box').classList.toggle('hidden', type !== 'audio');
         };
 
@@ -1637,18 +1851,40 @@
                 const img = new Image();
                 img.onload = () => {
                     const canvas = document.createElement('canvas');
-                    const MAX = 850;
+                    const MAX = 900;
                     let w = img.width, h = img.height;
                     if (w > h && w > MAX) { h *= MAX / w; w = MAX; }
                     else if (h > MAX) { w *= MAX / h; h = MAX; }
                     canvas.width = w;
                     canvas.height = h;
                     canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    preparedPostMedia = canvas.toDataURL('image/jpeg', 0.75);
-                    document.getElementById('post-image-preview').src = preparedPostMedia;
+                    const compressed = canvas.toDataURL('image/jpeg', 0.75);
+                    if (compressed.length > 900000) {
+                        showToast('حجم الصورة كبير جداً، يرجى اختيار صورة أصغر.', true);
+                        return;
+                    }
+                    preparedPostMedia = compressed;
+                    document.getElementById('post-image-preview').src = compressed;
                     document.getElementById('post-image-preview-wrap').classList.remove('hidden');
                 };
                 img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        document.getElementById('post-video-file').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 750 * 1024) {
+                showToast('حجم مقطع الفيديو كبير، يرجى اختيار مقطع قصير أقل من 750 كيلوبايت.', true);
+                e.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                preparedPostMedia = ev.target.result;
+                document.getElementById('post-video-preview').src = preparedPostMedia;
+                document.getElementById('post-video-preview-wrap').classList.remove('hidden');
             };
             reader.readAsDataURL(file);
         });
@@ -1695,6 +1931,9 @@
             preparedPostMedia = null;
             document.getElementById('post-image-file').value = '';
             document.getElementById('post-image-preview-wrap').classList.add('hidden');
+            document.getElementById('post-video-file').value = '';
+            document.getElementById('post-video-preview').src = '';
+            document.getElementById('post-video-preview-wrap').classList.add('hidden');
             document.getElementById('post-audio-preview-wrap').classList.add('hidden');
         };
 
@@ -1715,19 +1954,21 @@
 
             if (!author) return;
             if (selectedPostType === 'text' && !content) {
-                showToast('يرجى كتابة رسالتكِ للوطن أولاً.', true);
+                showToast('يرجى كتابة رسالتك للوطن أولاً.', true);
                 return;
             }
             if (selectedPostType !== 'text' && !preparedPostMedia) {
-                showToast('يرجى إرفاق الصورة أو التسجيل الصوتي أولاً.', true);
+                showToast('يرجى إرفاق الصورة أو الفيديو أو التسجيل الصوتي أولاً.', true);
                 return;
             }
 
             const btn = document.getElementById('submit-post-btn');
             btn.disabled = true;
             try {
+                const targetCategory = selectedPostCategory === 'staff' ? 'staff' : 'students';
                 await addDoc(collection(db, 'artifacts', appId, 'public', 'data', `posts_${currentSiteId}`), {
                     siteId: currentSiteId,
+                    category: targetCategory,
                     author,
                     grade,
                     type: selectedPostType,
@@ -1736,8 +1977,11 @@
                     createdAtMillis: Date.now()
                 });
                 document.getElementById('post-form').reset();
+                selectPostCategory(targetCategory);
                 selectPostType('text');
-                showToast('تم نشر رسالتكِ بنجاح في حائط الفخر!');
+                const targetSectionId = targetCategory === 'staff' ? 'section-staff-posts' : 'section-students-posts';
+                document.getElementById(targetSectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                showToast(targetCategory === 'staff' ? 'تم نشر مشاركتكِ بنجاح في قسم منسوبات المدرسة!' : 'تم نشر مشاركتك بنجاح في قسم الطلاب والطالبات!');
             } catch (err) {
                 console.error(err);
                 showToast('حدث خطأ أثناء حفظ المشاركة.', true);
