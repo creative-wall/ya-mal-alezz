@@ -1227,13 +1227,14 @@
             const card = document.createElement('div');
             card.className = 'bg-white rounded-3xl p-6 shadow-md border border-slate-100 hover:border-gold/50 transition flex flex-col justify-between';
 
+            const mediaContainerId = `media-box-${post.id}`;
             let mediaHtml = '';
-            if (post.type === 'image' && post.mediaUrl) {
-                mediaHtml = `<div class="my-3 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200"><img src="${post.mediaUrl}" alt="" class="w-full max-h-64 object-contain mx-auto"></div>`;
-            } else if (post.type === 'video' && post.mediaUrl) {
-                mediaHtml = `<div class="my-3 rounded-2xl overflow-hidden bg-black border border-slate-200"><video src="${post.mediaUrl}" controls preload="metadata" playsinline webkit-playsinline class="w-full max-h-64"></video></div>`;
-            } else if (post.type === 'audio' && post.mediaUrl) {
-                mediaHtml = `<div class="my-3 p-2.5 rounded-2xl bg-saudi-accent/60 border border-saudi-primary/20"><audio src="${post.mediaUrl}" controls playsinline preload="metadata" class="w-full h-10"></audio></div>`;
+            if (post.type === 'image' && (post.mediaUrl || post.isChunked)) {
+                mediaHtml = `<div id="${mediaContainerId}" class="my-3 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200"><img src="${post.mediaUrl || ''}" alt="" class="w-full max-h-64 object-contain mx-auto"></div>`;
+            } else if (post.type === 'video' && (post.mediaUrl || post.isChunked)) {
+                mediaHtml = `<div id="${mediaContainerId}" class="my-3 rounded-2xl overflow-hidden bg-black border border-slate-200"><video src="${post.mediaUrl || ''}" controls preload="metadata" playsinline webkit-playsinline class="w-full max-h-64"></video></div>`;
+            } else if (post.type === 'audio' && (post.mediaUrl || post.isChunked)) {
+                mediaHtml = `<div id="${mediaContainerId}" class="my-3 p-2.5 rounded-2xl bg-saudi-accent/60 border border-saudi-primary/20"><audio src="${post.mediaUrl || ''}" controls playsinline preload="metadata" class="w-full h-10"></audio></div>`;
             }
 
             const catBadgeHtml = post.category === 'staff'
@@ -1275,7 +1276,47 @@
                     <i class="fa-solid fa-heart text-saudi-primary"></i>
                 </div>
             `;
+
+            if (post.isChunked) {
+                loadChunkedMediaIntoCard(post, card);
+            }
             return card;
+        }
+
+        // Cache للملفات الكبيرة المجمّعة لتسريع التصفح
+        const assembledMediaCache = new Map();
+
+        async function resolveChunkedMediaUrl(post) {
+            if (!post.isChunked) return post.mediaUrl || '';
+            if (assembledMediaCache.has(post.id)) return assembledMediaCache.get(post.id);
+
+            const totalChunks = post.totalChunks || 0;
+            const parts = new Array(totalChunks);
+            const promises = [];
+            for (let i = 0; i < totalChunks; i++) {
+                const chunkDocRef = doc(db, 'artifacts', appId, 'public', 'data', `posts_${currentSiteId}`, post.id, 'chunks', `part_${i}`);
+                promises.push(getDoc(chunkDocRef).then(snap => {
+                    if (snap.exists()) parts[i] = snap.data().data || '';
+                }));
+            }
+            await Promise.all(promises);
+            const fullDataUrl = parts.join('');
+            assembledMediaCache.set(post.id, fullDataUrl);
+            return fullDataUrl;
+        }
+
+        async function loadChunkedMediaIntoCard(post, cardEl) {
+            try {
+                const url = await resolveChunkedMediaUrl(post);
+                if (!url) return;
+                const mediaEl = cardEl.querySelector('video, audio, img');
+                if (mediaEl) {
+                    mediaEl.src = url;
+                    if (mediaEl.load) mediaEl.load();
+                }
+            } catch (err) {
+                console.error('خطأ في تجميع الوسائط:', err);
+            }
         }
 
         // ---------------------------------------------------
@@ -1683,16 +1724,16 @@
             if (selectedPostIds.size > 0) btn.classList.remove('hidden');
             else btn.classList.add('hidden');
         }
-
-        window.downloadSinglePost = function(postId) {
+        window.downloadSinglePost = async function(postId) {
             if (!canManageCurrentSitePosts()) return;
             const post = sitePosts.find(p => p.id === postId);
             if (!post) return;
 
-            if (post.mediaUrl) {
-                const ext = post.type === 'image' ? 'jpg' : (post.type === 'video' ? 'mp4' : 'webm');
+            const resolvedUrl = post.isChunked ? await resolveChunkedMediaUrl(post) : post.mediaUrl;
+            if (resolvedUrl) {
+                const ext = post.type === 'image' ? 'jpg' : (post.type === 'video' ? 'mp4' : 'm4a');
                 const a = document.createElement('a');
-                a.href = post.mediaUrl;
+                a.href = resolvedUrl;
                 a.download = `مشاركة_${(post.author || 'مشارك').replace(/\s+/g, '_')}.${ext}`;
                 document.body.appendChild(a);
                 a.click();
@@ -1885,91 +1926,46 @@
             document.getElementById('post-video-preview-wrap').classList.remove('hidden');
         });
 
-        // معالجة الفيديو تلقائياً عند الضغط على زر النشر ليظهر لجميع الزوار
-        async function prepareVideoForCloudSave(file) {
-            if (!file) return preparedPostMedia;
+        // تحويل أي ملف (فيديو 35 ثانية أو صوت 35 ثانية) إلى DataURL كامل
+        function fileToDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (ev) => resolve(ev.target.result);
+                reader.onerror = () => reject(new Error('file_read_error'));
+                reader.readAsDataURL(file);
+            });
+        }
 
-            // إذا كان حجم الفيديو أقل من 950 كيلوبايت يُحفظ مباشرة بجودته الأصلية
-            if (file.size <= 950 * 1024) {
-                return new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onload = (ev) => resolve(ev.target.result);
-                    reader.onerror = () => reject(new Error('read_failed'));
-                    reader.readAsDataURL(file);
+        // حفظ المشاركة سواء كانت صغيرة أو كبيرة (فيديو / صوت 35 ثانية فأكثر) عبر تقسيمها لحزم سحابية
+        async function savePostWithUnlimitedMedia(postMeta, fullDataUrl) {
+            const postsCol = collection(db, 'artifacts', appId, 'public', 'data', `posts_${currentSiteId}`);
+            const MAX_DIRECT_LEN = 750000; // 750KB آمن لوثيقة Firestore الواحدة
+
+            if (!fullDataUrl || fullDataUrl.length <= MAX_DIRECT_LEN) {
+                await addDoc(postsCol, {
+                    ...postMeta,
+                    mediaUrl: fullDataUrl || null,
+                    isChunked: false
                 });
+                return;
             }
 
-            // محاولة ضغط سريعة بمهلة زمنية قصوى 7 ثوانٍ حتى لا يعلّق الزر أبداً
-            return new Promise((resolve, reject) => {
-                let settled = false;
-                const failSafeTimer = setTimeout(() => {
-                    if (!settled) {
-                        settled = true;
-                        reject(new Error('video_too_large'));
-                    }
-                }, 7000);
+            // تقسيم الملف الكبير إلى حزم 700KB داخل مجموعة فرعية chunks
+            const CHUNK_SIZE = 700000;
+            const totalChunks = Math.ceil(fullDataUrl.length / CHUNK_SIZE);
+            const postDocRef = doc(postsCol);
 
-                const vid = document.createElement('video');
-                vid.muted = true;
-                vid.playsInline = true;
-                vid.setAttribute('playsinline', '');
-                vid.setAttribute('webkit-playsinline', '');
-                vid.src = URL.createObjectURL(file);
+            for (let i = 0; i < totalChunks; i++) {
+                const slice = fullDataUrl.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+                const chunkRef = doc(db, 'artifacts', appId, 'public', 'data', `posts_${currentSiteId}`, postDocRef.id, 'chunks', `part_${i}`);
+                await setDoc(chunkRef, { index: i, data: slice });
+            }
 
-                vid.onloadeddata = async () => {
-                    try {
-                        if (typeof vid.captureStream !== 'function' && typeof HTMLCanvasElement.prototype.captureStream !== 'function') {
-                            throw new Error('unsupported');
-                        }
-                        const dur = Math.min(vid.duration || 4, 5);
-                        const canvas = document.createElement('canvas');
-                        const scale = Math.min(1, 240 / Math.max(vid.videoWidth || 240, vid.videoHeight || 240));
-                        canvas.width = Math.max(120, Math.round((vid.videoWidth || 240) * scale));
-                        canvas.height = Math.max(120, Math.round((vid.videoHeight || 180) * scale));
-                        const ctx = canvas.getContext('2d');
-                        const stream = canvas.captureStream(10);
-                        const mime = ['video/mp4', 'video/webm'].find(t => typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
-                        const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 160000 } : { videoBitsPerSecond: 160000 });
-                        const chunks = [];
-                        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
-                        rec.onstop = () => {
-                            if (settled) return;
-                            const fr = new FileReader();
-                            fr.onloadend = () => {
-                                settled = true;
-                                clearTimeout(failSafeTimer);
-                                if (fr.result && fr.result.length <= 980000) resolve(fr.result);
-                                else reject(new Error('video_too_large'));
-                            };
-                            fr.readAsDataURL(new Blob(chunks, { type: mime || 'video/mp4' }));
-                        };
-                        rec.start(200);
-                        await vid.play();
-                        const step = () => {
-                            if (settled) return;
-                            if (vid.paused || vid.ended || vid.currentTime >= dur) {
-                                if (rec.state !== 'inactive') { vid.pause(); rec.stop(); }
-                                return;
-                            }
-                            ctx.drawImage(vid, 0, 0, canvas.width, canvas.height);
-                            requestAnimationFrame(step);
-                        };
-                        step();
-                    } catch (err) {
-                        if (!settled) {
-                            settled = true;
-                            clearTimeout(failSafeTimer);
-                            reject(err);
-                        }
-                    }
-                };
-                vid.onerror = () => {
-                    if (!settled) {
-                        settled = true;
-                        clearTimeout(failSafeTimer);
-                        reject(new Error('video_error'));
-                    }
-                };
+            await setDoc(postDocRef, {
+                ...postMeta,
+                mediaUrl: null,
+                isChunked: true,
+                totalChunks: totalChunks
             });
         }
 
@@ -2007,11 +2003,13 @@
                 document.getElementById('rec-timer').textContent = '00:00';
                 recInterval = setInterval(() => {
                     recSeconds++;
-                    document.getElementById('rec-timer').textContent = `00:${String(recSeconds).padStart(2, '0')}`;
-                    if (recSeconds >= 45) stopAudioRecording();
+                    const mins = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+                    const secs = String(recSeconds % 60).padStart(2, '0');
+                    document.getElementById('rec-timer').textContent = `${mins}:${secs}`;
+                    if (recSeconds >= 120) stopAudioRecording();
                 }, 1000);
             } catch {
-                showToast('تعذّر الوصول للميكروفون، يرجى السماح بصلاحية الميكروفون في المتصفح.', true);
+                showToast('تعذّر الوصول للميكروفون، يمكنكِ استخدام زر «أو إرفاق ملف صوتي».', true);
             }
         };
 
@@ -2022,14 +2020,10 @@
             document.getElementById('stop-rec-btn').classList.add('hidden');
         };
 
+        // قبول أي ملف صوتي (35 ثانية أو أطول) بدون رفض الحجم
         document.getElementById('post-audio-file').addEventListener('change', (e) => {
             const file = e.target.files[0];
             if (!file) return;
-            if (file.size > 950 * 1024) {
-                showToast('حجم الملف الصوتي كبير، يرجى اختيار تسجيل أقصر.', true);
-                e.target.value = '';
-                return;
-            }
             const reader = new FileReader();
             reader.onload = (ev) => {
                 preparedPostMedia = ev.target.result;
@@ -2094,19 +2088,19 @@
 
                 let finalMediaUrl = preparedPostMedia || null;
                 if (selectedPostType === 'video' && selectedVideoFile) {
-                    finalMediaUrl = await prepareVideoForCloudSave(selectedVideoFile);
+                    finalMediaUrl = await fileToDataURL(selectedVideoFile);
                 }
                 const targetCategory = selectedPostCategory === 'staff' ? 'staff' : 'students';
-                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', `posts_${currentSiteId}`), {
+                await savePostWithUnlimitedMedia({
                     siteId: currentSiteId,
                     category: targetCategory,
                     author,
                     grade,
                     type: selectedPostType,
                     content,
-                    mediaUrl: finalMediaUrl,
                     createdAtMillis: Date.now()
-                });
+                }, finalMediaUrl);
+
                 document.getElementById('post-form').reset();
                 selectPostCategory(targetCategory);
                 selectPostType('text');
@@ -2115,7 +2109,7 @@
                 showToast(targetCategory === 'staff' ? 'تم نشر مشاركتكِ بنجاح في قسم منسوبات المدرسة!' : 'تم نشر مشاركتك بنجاح في قسم الطلاب والطالبات!');
             } catch (err) {
                 console.error(err);
-                showToast('حجم مقطع الفيديو كبير على السحابة، يرجى اختيار مقطع قصير (بضع ثوانٍ) أو إرسال صورة/رسالة.', true);
+                showToast('حدث خطأ أثناء رفع الملف، يرجى التأكد من اتصال الإنترنت والمحاولة مرة أخرى.', true);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = origBtnHtml;
